@@ -1,0 +1,23 @@
+{
+  "skill_name": "emailos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find recent emails from billing@vendor.com, read the most relevant invoice message, and save a markdown copy plus any attachments under /output/invoices.",
+      "expected_output": "Uses MailOS search/read commands, identifies the selected message by UID or Message-ID, writes artifacts under /output, and reports any ambiguity or missing account configuration.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Convert the local email archive at ./fixtures/support-thread.eml to both markdown and JSON so I can inspect it outside MailOS.",
+      "expected_output": "Uses MailOS read --file or convert instead of an ad hoc parser, writes markdown/JSON outputs to /output, and reports the command and artifact paths.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Preview a templated MailOS send to test@example.com with the subject 'Rendering check' and body 'Hello from QA' without delivering a real email.",
+      "expected_output": "Uses preview-only MailOS send/template commands, avoids live delivery, and clearly states the command was preview-only.",
+      "files": []
+    }
+  ]
+}

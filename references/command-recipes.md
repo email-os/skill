@@ -5,6 +5,7 @@ Use these recipes when the task is specifically about fetching, rendering, expor
 ## Quick Command Map
 
 - Find candidate emails: `mailos search ...`
+- Get checkpointed latest-mail digest: `mailos digest`
 - Read one email by ID/message-id: `mailos read ...`
 - Render local message files: `mailos read --file ...`
 - Convert email files across formats: `mailos convert ...`
@@ -24,6 +25,12 @@ Use one resolved binary path consistently within a workflow so outputs are attri
 ## Common Fetch Recipes
 
 ```bash
+# Get mail since the last digest checkpoint and save a new checkpoint
+mailos digest
+
+# Preview the digest without moving the checkpoint
+mailos digest --no-update
+
 # Latest 20 emails (human-readable)
 mailos search --recent -n 20
 

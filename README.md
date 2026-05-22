@@ -18,7 +18,7 @@ npx skills add email-os/skill -g -y
 
 ## What It Adds
 
-- MailOS-first workflows for `search`, `read`, `convert`, `send --preview`, and `template`.
+- MailOS-first workflows for `digest`, `search`, `read`, `convert`, `send --preview`, and `template`.
 - Safety guidance for read-only mailbox operations and preview-only outbound checks.
 - Artifact conventions for generated markdown, JSON, HTML, text, and attachments.
 - Reporting guidance so agents cite the command used, message identifier, output path, and any uncertainty.
@@ -29,6 +29,7 @@ npx skills add email-os/skill -g -y
 Use `emailos` for tasks involving:
 
 - Searching, filtering, reading, summarizing, or exporting account-backed email.
+- Getting a checkpointed email digest with prompts such as "get email digest" or "get emial digest".
 - Working with IMAP-backed messages through MailOS.
 - Inspecting `.eml`, `.mbox`, `.emlx`, or `.msg` files.
 - Converting email content to markdown, JSON, HTML, or text.
@@ -76,6 +77,7 @@ Common MailOS commands covered by this skill:
 
 ```bash
 mailos search --recent -n 20
+mailos digest
 mailos read --uid 12345 --json
 mailos read --file email.eml
 mailos convert ./emails --format markdown --output-dir /output/converted

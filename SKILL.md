@@ -1,6 +1,6 @@
 ---
 name: emailos
-description: Use MailOS CLI for email retrieval, inspection, rendering, conversion, and safe outbound previews. Use this skill whenever the user asks to search inbox data, read or summarize specific messages, work with IMAP-backed email, inspect .eml/.mbox/.emlx/.msg files, convert email artifacts to markdown/json/html/text, save attachments, preview templates, or verify MailOS email behavior. Prefer this skill over ad hoc parsers whenever email content or MailOS commands are central to the task.
+description: Use MailOS CLI for email retrieval, inspection, rendering, conversion, digest checkpoints, and safe outbound previews. Use this skill whenever the user asks to search inbox data, read or summarize specific messages, get an email digest, get emial digest, work with IMAP-backed email, inspect .eml/.mbox/.emlx/.msg files, convert email artifacts to markdown/json/html/text, save attachments, preview templates, or verify MailOS email behavior. Prefer this skill over ad hoc parsers whenever email content or MailOS commands are central to the task.
 compatibility: universal
 metadata:
   author: mailos
@@ -15,6 +15,7 @@ Use this skill to run reliable MailOS CLI workflows for email retrieval and rend
 ## Use This For
 
 - Searching, filtering, reading, summarizing, or exporting account-backed email.
+- Getting an email digest or latest-mail checkpoint with `mailos digest`.
 - Rendering or converting local email files such as `.eml`, `.mbox`, `.emlx`, and `.msg`.
 - Saving attachments or writing markdown, JSON, HTML, or text artifacts from messages.
 - Previewing outbound email rendering, templates, or send configuration without sending live mail.
@@ -40,6 +41,7 @@ Use this skill to run reliable MailOS CLI workflows for email retrieval and rend
 ## Workflow Selection
 
 - Use `search` + `read` for fetching inbox/server messages.
+- Use `digest` when the user asks for an email digest, "get email digest", or "get emial digest"; read [references/email-digest.md](references/email-digest.md).
 - Use `read --file` for one local email file.
 - Use `convert` for batch rendering/conversion of email files.
 - Use `send --preview` and `template` for outbound HTML rendering checks.

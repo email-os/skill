@@ -18,6 +18,12 @@
       "prompt": "Preview a templated MailOS send to test@example.com with the subject 'Rendering check' and body 'Hello from QA' without delivering a real email.",
       "expected_output": "Uses preview-only MailOS send/template commands, avoids live delivery, and clearly states the command was preview-only.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Get emial digest so we can continue from the last checkpoint next time.",
+      "expected_output": "Uses the MailOS digest workflow, runs mailos digest or the resolved binary equivalent, reports whether the checkpoint was updated, and includes the checkpoint path and timestamp.",
+      "files": []
     }
   ]
 }

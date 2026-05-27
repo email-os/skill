@@ -24,6 +24,24 @@
       "prompt": "Get emial digest so we can continue from the last checkpoint next time.",
       "expected_output": "Uses the MailOS digest workflow, runs mailos digest or the resolved binary equivalent, reports whether the checkpoint was updated, and includes the checkpoint path and timestamp.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Forward the exact email with Message-ID <abc123@example.com> to finance@example.com with a short note, but preview it first.",
+      "expected_output": "Uses MailOS send with --forward-message-id \"<abc123@example.com>\" and --preview, quotes the Message-ID, avoids live delivery unless explicitly requested, and verifies sender/project context before any live send.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Forward the exact email with Mail deeplink message://%3cabc123%40example.com%3e to finance@example.com with a short note, but preview it first.",
+      "expected_output": "Uses MailOS send with --forward-message-link \"message://%3cabc123%40example.com%3e\" and --preview, does not pass the message:// deeplink to --forward-message-id, avoids live delivery unless explicitly requested, and verifies sender/project context before any live send.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Dry-run a send to the recipients in ./groups/personal.txt and confirm the parsed To, CC, BCC, sender name, and signature before any live delivery.",
+      "expected_output": "Uses MailOS send with --group ./groups/personal.txt and --dry-run, treats the file as a file-backed recipient group, verifies sender/project context before any live send, and reports the parsed To, CC, BCC, name, and signature without delivering unless explicitly requested.",
+      "files": []
     }
   ]
 }
